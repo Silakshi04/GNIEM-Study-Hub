@@ -214,7 +214,7 @@ function Brand() {
   return (
     <div className="flex">
       <img src="/LOGO.jpg" alt="logo" className="w-20 pr-2 " />
-      <h1 className="font-bold text-3xl my-auto">
+      <h1 className="font-bold text-3xl my-auto max-lg:hidden ">
         GNIEM Study-Hub
       </h1>
     </div>
@@ -257,9 +257,9 @@ function Navbar({
                 key={l.id}
                 onClick={() => onNavigate(l.id)}
                 className={classNames(
-                  "px-3 py-2 rounded-lg cursor-pointer transition duration-300",
+                  "px-3 py-2 rounded-lg cursor-pointer transition duration-300 text-[16px]",
                   current === l.id
-                    ? "bg-slate-900 text-[#1f3558] dark:bg-white "
+                    ? "bg-slate-900 text-[#fff] dark:bg-white "
                     : "text-[#1f3558]"
                 )}
               >
@@ -352,9 +352,9 @@ function Hero({ onCTA }: { onCTA: (id: string) => void }) {
         <div className="absolute inset-0 " />
       </div>
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-[96vh] pt-76 flex-col justify-center gap-6">
+        <div className="flex h-[96vh] flex-col justify-center gap-6">
 
-          <h1 className="max-w-3xl text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-white">
+          <h1 className="max-w-3xl text-5xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-white">
             Upload & Access College Notes Easily
           </h1>
           <p className="max-w-2xl text-xl font-semibold text-slate-200">Notes for every branch and semester — by students, for students.</p>
@@ -397,7 +397,7 @@ function SectionTitle({ title, desc }: { icon?: React.ReactNode; title: string; 
         </span>
       )} */}
       <div>
-        <h2 className="text-6xl font-bold text-white">{title}</h2>
+        <h2 className="md:text-[42px] text-[36px] font-bold text-white">{title}</h2>
         {desc && <p className="text-2xl text-slate-400 mt-4">{desc}</p>}
       </div>
     </div>
@@ -1012,7 +1012,7 @@ function UploadNotes({
                   <div className="aspect-[4/3] overflow-hidden rounded-xl bg-slate-900 flex items-center justify-center">
                     <video ref={videoRef} className="h-full w-full object-cover" playsInline muted />
                   </div>
-                  <div className="mt-3 flex items-center gap-2">
+                  <div className="mt-3 flex items-center gap-2 md:flex-row flex-col">
                     <button
                       type="button"
                       onClick={verifyFace}
@@ -1072,12 +1072,12 @@ const Courses: React.FC = () => {
   return (
     <div id="courses" className="py-16 px-8 bg-gray-100 scroll-mt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-[#1f3558] text-6xl font-bold ">
+        <h1 className="text-[#1f3558] md:text-[42px] text-[36px] font-bold ">
           Courses Offered
         </h1>
         <p className="text-2xl text-[#2a4773] mt-4">Explore courses available across different branches and semesters.</p>
 
-        <div className="grid grid-cols-2 mt-14 gap-8">
+        <div className="grid md:grid-cols-2 mt-14 gap-8">
           {courses.map((course, index) => (
             <div
               key={index}
@@ -1277,7 +1277,7 @@ function UserDashboard({ user, notes, onDownload }: { user: User | null; notes: 
     <section className="py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Card className="p-6">
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start justify-between gap-4 sm:flex-row flex-col">
             <div className="flex items-center gap-3">
               <span
                 className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white text-lg font-semibold"
@@ -1290,9 +1290,9 @@ function UserDashboard({ user, notes, onDownload }: { user: User | null; notes: 
                 <div className="text-xl text-slate-400 ">{user.email}</div>
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-xl font-semibold text-slate-900 dark:text-white">Your uploads</div>
-              <div className="text-xl font-semibold pt-2">{mine.length}</div>
+            <div className="text-right flex flex-row sm:flex-col max-sm:gap-1">
+              <div className="text-xl font-semibold text-slate-900 dark:text-white">Your uploads :</div>
+              <div className="text-xl font-semibold sm:pt-2">{mine.length}</div>
             </div>
           </div>
 
@@ -1347,7 +1347,7 @@ function Footer() {
   return (
     <footer className="mt-12">
       <div className="bg-[#0b1220] text-gray-300 px-6 sm:px-10 py-14">
-        <div className="mx-auto max-w-7xl grid md:grid-cols-4 gap-10">
+        <div className="mx-auto max-w-7xl grid md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <div className="mb-3 flex items-center gap-2">
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
